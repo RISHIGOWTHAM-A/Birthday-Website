@@ -5,7 +5,7 @@ import { birthdayConfig } from "../../config/birthdayConfig";
 import { makeGlowTexture, makePhotoFallback } from "../../utils/textures";
 import { journey, sstep } from "../../utils/journey";
 
-const W = 5.4, H = 3.6;
+const W = 3.6, H = 4.8; // portrait frames for real photos
 
 /** Positions alternating sides along the memory corridor (z -360..-440). */
 const SLOT = (i: number): [number, number, number] => [

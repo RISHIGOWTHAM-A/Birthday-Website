@@ -43,8 +43,15 @@ export default function RoyalLetter({ open, onClose }: { open: boolean; onClose:
               <div className="pointer-events-none absolute inset-x-0 top-2/3 h-px" style={{ background: "rgba(120,90,40,.14)" }} />
               <div className="font-serif space-y-4 text-[0.95rem] italic leading-[1.7]" style={{ color: "#6b5232" }}>
                 {c.letter.map((line, i) => (
-                  <p key={i} className={i === 0 ? "font-script text-3xl not-italic" : i === c.letter.length - 1 ? "text-right" : ""}>
-                    {line}
+                  <p key={i} className={i === 0 ? "font-script text-3xl not-italic" : i >= c.letter.length - 2 ? "text-right" : ""}>
+                    {line.split("❤️").map((part, j, arr) => (
+                      <span key={j}>
+                        {part}
+                        {j < arr.length - 1 && (
+                          <span style={{ color: "#a8542e", WebkitTextFillColor: "#a8542e", fontStyle: "normal" }}>♥</span>
+                        )}
+                      </span>
+                    ))}
                   </p>
                 ))}
               </div>
@@ -62,9 +69,9 @@ export default function RoyalLetter({ open, onClose }: { open: boolean; onClose:
               <div
                 className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full text-lg"
                 style={{
-                  background: "radial-gradient(circle at 35% 30%, #ff7a6e, #c2263a 65%, #8c1226)",
-                  boxShadow: "0 3px 12px rgba(140,18,38,.55), inset 0 -3px 6px rgba(0,0,0,.3)",
-                  color: "#ffd8d4",
+                  background: "radial-gradient(circle at 35% 30%, #c9825a, #8a4526 65%, #5c2810)",
+                  boxShadow: "0 3px 12px rgba(90,40,16,.55), inset 0 -3px 6px rgba(0,0,0,.3)",
+                  color: "#f3d9c4",
                 }}
               >
                 ❤
